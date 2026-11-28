@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   },
   description: 'Apna Car Rental: Best Cab service in Hyderabad | Outstation Cabs in Hyderabad | Hyderabad to Srisailam Taxi Services',
   generator: 'v0.app',
+  openGraph: {
+    siteName: 'Apna Car Rental',
+    title: 'Apna Car Rental | Best Cab service in Hyderabad | Outstation Cabs | Hyderabad to Srisailam Taxi',
+    description: 'Apna Car Rental: Best Cab service in Hyderabad | Outstation Cabs in Hyderabad | Hyderabad to Srisailam Taxi Services',
+    url: 'https://www.apnacarrental.in',
+    type: 'website',
+  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '8lt9UIHtEF8Yj4YGacJAqN97mnioPFoV90gVPicFDEU',
   },

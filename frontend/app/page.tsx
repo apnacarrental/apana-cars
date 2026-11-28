@@ -95,22 +95,34 @@ export default async function Page() {
         dangerouslySetInnerHTML={{ 
           __html: JSON.stringify({ 
             '@context': 'https://schema.org', 
-            '@type': 'TaxiService', 
-            name: 'Apna Car Rental', 
-            description: 'Apna Car Rental: Best Cab service in Hyderabad | Outstation Cabs in Hyderabad | Hyderabad to Srisailam Taxi Services',
-            url: getBaseUrl(), 
-            telephone: '+91 99881 23444', 
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: 'Flat no.403, saraswathi kunj, opp. Krishna Kunj Gardens, Vimana Puri, Quthbullapur',
-              addressLocality: 'Hyderabad',
-              addressRegion: 'Telangana',
-              postalCode: '500055',
-              addressCountry: 'IN'
-            },
-            hasMap: 'https://share.google/z8cDjKFU53sT1UXHv',
-            sameAs: ['https://share.google/z8cDjKFU53sT1UXHv'],
-            areaServed: 'Hyderabad' 
+            '@graph': [
+              {
+                '@type': 'WebSite',
+                '@id': 'https://www.apnacarrental.in/#website',
+                url: 'https://www.apnacarrental.in/',
+                name: 'Apna Car Rental',
+                alternateName: ['Apna Car Rental Hyderabad', 'Apna Cars']
+              },
+              {
+                '@type': 'TaxiService', 
+                '@id': 'https://www.apnacarrental.in/#taxiservice',
+                name: 'Apna Car Rental', 
+                description: 'Apna Car Rental: Best Cab service in Hyderabad | Outstation Cabs in Hyderabad | Hyderabad to Srisailam Taxi Services',
+                url: 'https://www.apnacarrental.in/', 
+                telephone: '+91 99881 23444', 
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: 'Flat no.403, saraswathi kunj, opp. Krishna Kunj Gardens, Vimana Puri, Quthbullapur',
+                  addressLocality: 'Hyderabad',
+                  addressRegion: 'Telangana',
+                  postalCode: '500055',
+                  addressCountry: 'IN'
+                },
+                hasMap: 'https://share.google/z8cDjKFU53sT1UXHv',
+                sameAs: ['https://share.google/z8cDjKFU53sT1UXHv'],
+                areaServed: 'Hyderabad' 
+              }
+            ]
           }) 
         }} 
       />

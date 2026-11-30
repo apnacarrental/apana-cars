@@ -11,7 +11,7 @@ export const revalidate = 0
 export async function generateMetadata(): Promise<Metadata> {
   return await buildMetadata({
     fallbackTitle: 'Cancellation Policy & Fees | Apna Car Rental Hyderabad',
-    fallbackDescription: 'Transparent cancellation policy at Apna Car Rental. Zero cancellation fee before 1 day (24 hours). Easy refunds and flexible travel rescheduling.',
+    fallbackDescription: 'Transparent cancellation policy at Apna Car Rental. 100% refund before 1 week (7 days) and 50% refund up to 24 hours. Easy refunds and flexible travel rescheduling.',
     path: '/cancellation-policy',
   })
 }
@@ -38,17 +38,17 @@ export default function CancellationPolicyPage() {
             </p>
           </div>
 
-          {/* Highlight Banner: Zero Cancellation Fee */}
+          {/* Highlight Banner */}
           <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-6 sm:p-8 shadow-lg mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-emerald-200 block mb-1">
                 Risk-Free Booking Guarantee
               </span>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                Zero Cancellation Fee (Before 1 Day)
+                100% Refund (1 Week Before Pickup)
               </h2>
               <p className="text-sm text-emerald-100 mt-1 max-w-xl">
-                Cancel your cab booking 24 hours or more before scheduled pickup with absolutely no penalties.
+                Cancel your cab booking 1 week or more in advance for a 100% full refund. Cancellations made up to 24 hours before pickup receive a 50% refund.
               </p>
             </div>
             <a
@@ -83,7 +83,7 @@ export default function CancellationPolicyPage() {
                   <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
                     <tr className="bg-emerald-50/50">
                       <td className="p-3.5 sm:p-4 font-bold text-emerald-900">
-                        24+ Hours Before Pickup (Before 1 Day)
+                        1 Week or more Before Pickup (7+ Days)
                       </td>
                       <td className="p-3.5 sm:p-4 text-emerald-700 font-bold">
                         ₹0 (Zero Cancellation Fee)
@@ -92,37 +92,26 @@ export default function CancellationPolicyPage() {
                         100% Full Refund
                       </td>
                     </tr>
-                    <tr>
-                      <td className="p-3.5 sm:p-4">
-                        6 to 24 Hours Before Pickup
+                    <tr className="bg-blue-50/30">
+                      <td className="p-3.5 sm:p-4 font-bold text-slate-900">
+                        24 Hours to 7 Days Before Pickup
                       </td>
-                      <td className="p-3.5 sm:p-4 text-slate-800">
-                        Free Rescheduling OR 10% Base Holding Fee
+                      <td className="p-3.5 sm:p-4 text-slate-800 font-semibold">
+                        50% Cancellation Fee
                       </td>
-                      <td className="p-3.5 sm:p-4 text-slate-800">
-                        90% Refund
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="p-3.5 sm:p-4">
-                        Less than 6 Hours Before Pickup
-                      </td>
-                      <td className="p-3.5 sm:p-4 text-amber-900">
-                        Minimum Chauffeur Mobilization Fee
-                      </td>
-                      <td className="p-3.5 sm:p-4 text-slate-600">
-                        Balance Refunded
+                      <td className="p-3.5 sm:p-4 text-blue-700 font-bold">
+                        50% Refund
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3.5 sm:p-4">
-                        Driver At Pickup Location / Customer No-Show
+                      <td className="p-3.5 sm:p-4 text-slate-700">
+                        Less than 24 Hours Before Pickup
                       </td>
-                      <td className="p-3.5 sm:p-4 text-red-700">
-                        Base Fare + Minimum Allowance
+                      <td className="p-3.5 sm:p-4 text-rose-700 font-semibold">
+                        100% Fare / Non-refundable
                       </td>
-                      <td className="p-3.5 sm:p-4 text-slate-500">
-                        Non-refundable
+                      <td className="p-3.5 sm:p-4 text-slate-500 font-medium">
+                        No Refund
                       </td>
                     </tr>
                   </tbody>

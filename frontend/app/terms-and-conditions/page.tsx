@@ -117,7 +117,7 @@ export default function TermsAndConditionsPage() {
                 <Link href="/cancellation-policy" className="text-[#0A2540] font-bold underline underline-offset-2">
                   Cancellation Policy
                 </Link>
-                , featuring <strong>Zero Cancellation Fees</strong> when cancelled 24 hours prior to travel.
+                , featuring <strong>100% Full Refund</strong> when cancelled 1 week prior to travel, and <strong>50% Refund</strong> up to 24 hours before pickup.
               </p>
             </div>
 

@@ -260,7 +260,7 @@ export function BookingForm({
           <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs text-slate-500 font-semibold">
             <span className="inline-flex items-center gap-1.5 text-slate-700">
               <Check size={14} className="text-emerald-600 stroke-[3]" />
-              Zero Cancellation Fee (Before 1 Day)
+              100% Refund (1 Week Before)
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-700">
               <Check size={14} className="text-emerald-600 stroke-[3]" />

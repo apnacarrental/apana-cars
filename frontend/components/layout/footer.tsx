@@ -18,6 +18,7 @@ export function Footer() {
             <Link href="/fleet">Our fleet</Link>
             <Link href="/locations">Locations</Link>
             <Link href="/blog">Travel Blog</Link>
+            <Link href="/cancellation-policy">Cancellation Policy</Link>
           </div>
           <div>
             <h3>Cab Packages</h3>
@@ -45,14 +46,14 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <div className="footer-bottom">
+        <div className="footer-bottom pr-0 sm:pr-56 pb-20 sm:pb-8">
           <span>&copy; {new Date().getFullYear()} Apna Cars. All rights reserved.</span>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Link href="/privacy-policy" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Privacy</Link>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+            <Link href="/privacy-policy" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Privacy Policy</Link>
             <span>&middot;</span>
-            <Link href="/terms-and-conditions" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Terms</Link>
+            <Link href="/terms-and-conditions" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Terms &amp; Conditions</Link>
             <span>&middot;</span>
-            <Link href="/cancellation-policy" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Cancellation Policy</Link>
+            <Link href="/cancellation-policy" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline font-bold text-slate-800">Cancellation Policy</Link>
           </div>
         </div>
       </footer>

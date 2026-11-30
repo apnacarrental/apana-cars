@@ -209,7 +209,7 @@ export function BookingForm({
                   type="tel"
                   name="phone"
                   required
-                  placeholder="e.g. 099881 23444 or 9876543210"
+                  placeholder="e.g. 099881 23444"
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#FBF9F5] focus:bg-white focus:border-[#0A2540] focus:ring-2 focus:ring-slate-200 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 font-medium font-mono"
                 />
               </div>

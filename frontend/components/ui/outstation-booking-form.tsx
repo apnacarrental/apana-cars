@@ -182,7 +182,7 @@ export function OutstationBookingForm({
               type="tel"
               name="phone"
               required
-              placeholder="e.g. 099881 23444 or 9876543210"
+              placeholder="e.g. 099881 23444"
               className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm outline-none transition-colors focus:border-neutral-900 focus:bg-white font-mono"
             />
             {fieldErrors?.phone && (

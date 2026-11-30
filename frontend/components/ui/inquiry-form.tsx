@@ -145,7 +145,7 @@ export function InquiryForm({
             type="tel" 
             name="phone" 
             id="inquiry-phone" 
-            placeholder="099881 23444 or 9876543210" 
+            placeholder="099881 23444" 
             required 
             className="block w-full rounded-xl border border-[var(--line)] bg-[var(--paper-subtle)] px-3.5 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 focus:bg-white focus:border-[#0A2540] focus:outline-none transition-colors font-mono" 
           />

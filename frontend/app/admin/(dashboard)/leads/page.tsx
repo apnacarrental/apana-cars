@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { deleteLead } from './actions'
 import { DeleteButton } from '@/components/admin/delete-button'
 import { Inbox, Plus, Phone, MapPin, CheckCircle, Clock, Users } from 'lucide-react'
+import { formatDateIST, formatTimeIST } from '@/lib/utils/date'
 
 export const dynamic = 'force-dynamic'
 
@@ -86,8 +87,9 @@ export default async function AdminLeadsPage() {
           <tbody className="bg-white divide-y divide-gray-200">
             {items.map((item) => (
               <tr key={item.id} className="hover:bg-gray-50 transition-colors">
-                <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-500 font-mono">
-                  {new Date(item.createdAt).toLocaleDateString()} {new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-700 font-medium">
+                  <div className="font-semibold text-gray-900">{formatDateIST(item.createdAt)}</div>
+                  <div className="text-[11px] text-gray-500 font-mono">{formatTimeIST(item.createdAt)} IST</div>
                 </td>
                 <td className="px-6 py-4 font-semibold text-gray-900">{item.name}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-mono">

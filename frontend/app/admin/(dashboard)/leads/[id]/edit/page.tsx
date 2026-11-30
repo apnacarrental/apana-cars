@@ -4,6 +4,7 @@ import { redirect, notFound } from 'next/navigation'
 import { updateLeadStatus } from '@/app/admin/(dashboard)/leads/actions'
 import Link from 'next/link'
 import { LeadCommunications } from '@/components/admin/lead-communications'
+import { formatDateTimeIST } from '@/lib/utils/date'
 
 export default async function EditLeadPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params
@@ -66,7 +67,7 @@ export default async function EditLeadPage({ params }: { params: Promise<{ id: s
               </div>
               <div>
                 <p className="text-sm text-gray-500">Submitted On</p>
-                <p className="font-medium">{lead.createdAt.toLocaleString()}</p>
+                <p className="font-medium">{formatDateTimeIST(lead.createdAt)} IST</p>
               </div>
             </div>
           </div>
@@ -84,7 +85,7 @@ export default async function EditLeadPage({ params }: { params: Promise<{ id: s
               </div>
               <div>
                 <p className="text-sm text-gray-500">Date/Time</p>
-                <p className="font-medium">{lead.pickupDatetime ? lead.pickupDatetime.toLocaleString() : '-'}</p>
+                <p className="font-medium">{lead.pickupDatetime ? `${formatDateTimeIST(lead.pickupDatetime)} IST` : '-'}</p>
               </div>
               <div>
                 <p className="text-sm text-gray-500">Vehicle / Car</p>

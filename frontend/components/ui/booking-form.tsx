@@ -2,7 +2,7 @@
 
 import React, { useState, useTransition } from 'react'
 import { submitLead } from '@/lib/actions/lead'
-import { ArrowRight, CheckCircle, Phone, User, FileText, Clock, Check, MessageSquare } from 'lucide-react'
+import { ArrowRight, CheckCircle, Phone, User, FileText, Clock, Check } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 
 interface BookingFormProps {
@@ -127,10 +127,12 @@ export function BookingForm({
           </a>
           <a 
             href="tel:+919988123444" 
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-black font-bold text-sm transition-all shadow-sm border border-slate-800"
+            style={{ color: '#ffffff', backgroundColor: '#0f172a' }}
+            title="Call Apna Car Rental at 099881 23444"
           >
-            <Phone size={15} />
-            <span>Call 099881 23444</span>
+            <Phone size={15} style={{ color: '#fbbf24' }} />
+            <span style={{ color: '#ffffff' }}>Call 099881 23444</span>
           </a>
         </div>
         <p className="text-xs text-slate-500">
@@ -252,17 +254,13 @@ export function BookingForm({
               <span>{isPending ? 'Sending Inquiry & Connecting WhatsApp...' : 'Check Availability & Get Fare Quote'}</span>
               <ArrowRight size={18} />
             </button>
-            <div className="flex items-center justify-center gap-1.5 mt-2 text-xs font-semibold text-emerald-700">
-              <MessageSquare size={13} className="text-[#25D366]" />
-              <span>Logs in Admin Leads &amp; Connects Directly to Client WhatsApp (099881 23444)</span>
-            </div>
           </div>
 
           {/* Trust Guarantees */}
           <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs text-slate-500 font-semibold">
             <span className="inline-flex items-center gap-1.5 text-slate-700">
               <Check size={14} className="text-emerald-600 stroke-[3]" />
-              Zero Cancellation Fee
+              Zero Cancellation Fee (Before 1 Day)
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-700">
               <Check size={14} className="text-emerald-600 stroke-[3]" />

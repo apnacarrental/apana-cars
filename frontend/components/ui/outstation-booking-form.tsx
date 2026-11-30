@@ -111,9 +111,12 @@ export function OutstationBookingForm({
           </a>
           <a
             href="tel:+919988123444"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 py-3.5 font-bold uppercase tracking-wider text-white hover:bg-black transition-colors text-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 font-bold uppercase tracking-wider text-white hover:bg-black transition-colors text-xs border border-slate-800"
+            style={{ color: '#ffffff', backgroundColor: '#0f172a' }}
+            title="Call Apna Car Rental at 099881 23444"
           >
-            <Phone size={14} /> Call 099881 23444
+            <Phone size={14} style={{ color: '#fbbf24' }} />
+            <span style={{ color: '#ffffff' }}>Call 099881 23444</span>
           </a>
         </div>
       </div>

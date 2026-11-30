@@ -1,5 +1,3 @@
-import fs from 'fs'
-import path from 'path'
 import { cache } from 'react'
 import prisma from '@/lib/prisma'
 
@@ -29,44 +27,48 @@ export const DEFAULT_HERO_SETTINGS: HeroSettings = {
   imageUrl: '/images/hero_charminar_perfect.png'
 }
 
-function getSettingsFilePath() {
-  return path.join(process.cwd(), 'data', 'hero-settings.json')
-}
-
 export const getHeroSettings = cache(async (): Promise<HeroSettings> => {
-  // 1. Try to read from filesystem storage
   try {
-    const filePath = getSettingsFilePath()
-    if (fs.existsSync(filePath)) {
-      const data = fs.readFileSync(filePath, 'utf-8')
-      const parsed = JSON.parse(data)
-      return { ...DEFAULT_HERO_SETTINGS, ...parsed }
-    }
-  } catch (err) {
-    console.warn('Could not read hero-settings.json, falling back:', err)
-  }
-
-  // 2. Also check if SeoSettings has review badge overrides
-  try {
-    const seo = await prisma.seoSettings.findFirst({
-      select: {
-        reviewCountText: true,
-        reviewSubtext: true,
-        ratingValue: true,
-        gmbUrl: true,
-      }
+    const pageSeo = await prisma.pageSeo.findUnique({
+      where: { path: '/' }
     })
-    if (seo) {
+    const seoSettings = await prisma.seoSettings.findFirst()
+
+    if (pageSeo) {
+      if (pageSeo.secondaryKeywords) {
+        try {
+          const parsed = JSON.parse(pageSeo.secondaryKeywords)
+          if (parsed && typeof parsed === 'object') {
+            return {
+              ...DEFAULT_HERO_SETTINGS,
+              ...parsed,
+              reviewCountText: seoSettings?.reviewCountText || parsed.reviewCountText || DEFAULT_HERO_SETTINGS.reviewCountText,
+              reviewSubtext: seoSettings?.reviewSubtext || parsed.reviewSubtext || DEFAULT_HERO_SETTINGS.reviewSubtext,
+              ratingValue: seoSettings?.ratingValue || parsed.ratingValue || DEFAULT_HERO_SETTINGS.ratingValue,
+              gmbUrl: seoSettings?.gmbUrl || parsed.gmbUrl || DEFAULT_HERO_SETTINGS.gmbUrl,
+            }
+          }
+        } catch {
+          // secondaryKeywords was not JSON
+        }
+      }
+
       return {
         ...DEFAULT_HERO_SETTINGS,
-        reviewCountText: seo.reviewCountText || DEFAULT_HERO_SETTINGS.reviewCountText,
-        reviewSubtext: seo.reviewSubtext || DEFAULT_HERO_SETTINGS.reviewSubtext,
-        ratingValue: seo.ratingValue || DEFAULT_HERO_SETTINGS.ratingValue,
-        gmbUrl: seo.gmbUrl || DEFAULT_HERO_SETTINGS.gmbUrl,
+        eyebrow: pageSeo.focusKeyword || DEFAULT_HERO_SETTINGS.eyebrow,
+        titleLine1: pageSeo.title || DEFAULT_HERO_SETTINGS.titleLine1,
+        titleHighlight: pageSeo.h1 || DEFAULT_HERO_SETTINGS.titleHighlight,
+        titleLine2: pageSeo.ogTitle || DEFAULT_HERO_SETTINGS.titleLine2,
+        subtitle: pageSeo.description || DEFAULT_HERO_SETTINGS.subtitle,
+        imageUrl: pageSeo.ogDescription || DEFAULT_HERO_SETTINGS.imageUrl,
+        reviewCountText: seoSettings?.reviewCountText || DEFAULT_HERO_SETTINGS.reviewCountText,
+        reviewSubtext: seoSettings?.reviewSubtext || DEFAULT_HERO_SETTINGS.reviewSubtext,
+        ratingValue: seoSettings?.ratingValue || DEFAULT_HERO_SETTINGS.ratingValue,
+        gmbUrl: seoSettings?.gmbUrl || DEFAULT_HERO_SETTINGS.gmbUrl,
       }
     }
   } catch (err) {
-    // Database fallback
+    console.warn('getHeroSettings DB read error, using fallback:', err)
   }
 
   return DEFAULT_HERO_SETTINGS
@@ -79,28 +81,46 @@ export async function saveHeroSettings(settings: Partial<HeroSettings>): Promise
     ...settings
   }
 
-  try {
-    const filePath = getSettingsFilePath()
-    const dir = path.dirname(filePath)
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true })
-    }
-    fs.writeFileSync(filePath, JSON.stringify(updated, null, 2), 'utf-8')
-  } catch (err) {
-    console.error('Failed to write hero-settings.json:', err)
-  }
+  const jsonPayload = JSON.stringify(updated)
 
-  // Sync review settings to Prisma SeoSettings so review badges stay in sync
+  // 1. Save directly to PostgreSQL PageSeo (persists across all Vercel Lambdas)
+  await prisma.pageSeo.upsert({
+    where: { path: '/' },
+    update: {
+      focusKeyword: updated.eyebrow,
+      title: updated.titleLine1,
+      h1: updated.titleHighlight,
+      ogTitle: updated.titleLine2,
+      description: updated.subtitle,
+      ogDescription: updated.imageUrl,
+      secondaryKeywords: jsonPayload,
+      isActive: true,
+    },
+    create: {
+      path: '/',
+      focusKeyword: updated.eyebrow,
+      title: updated.titleLine1,
+      h1: updated.titleHighlight,
+      ogTitle: updated.titleLine2,
+      description: updated.subtitle,
+      ogDescription: updated.imageUrl,
+      secondaryKeywords: jsonPayload,
+      isActive: true,
+    }
+  })
+
+  // 2. Sync review settings to SeoSettings
   try {
-    const existing = await prisma.seoSettings.findFirst()
-    if (existing) {
+    const existingSeo = await prisma.seoSettings.findFirst()
+    if (existingSeo) {
       await prisma.seoSettings.update({
-        where: { id: existing.id },
+        where: { id: existingSeo.id },
         data: {
           reviewCountText: updated.reviewCountText,
           reviewSubtext: updated.reviewSubtext,
           ratingValue: updated.ratingValue,
           gmbUrl: updated.gmbUrl,
+          defaultOgImageId: updated.imageUrl,
         }
       })
     }

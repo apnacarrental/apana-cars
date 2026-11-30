@@ -19,6 +19,7 @@ const PRESET_IMAGES = [
 export function HeroSettingsForm({ initialSettings }: HeroSettingsFormProps) {
   const [isPending, startTransition] = useTransition()
   const [savedSuccess, setSavedSuccess] = useState(false)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [selectedImage, setSelectedImage] = useState<string>(initialSettings.imageUrl || '/images/hero_charminar_perfect.png')
   const [previewFile, setPreviewFile] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -42,13 +43,23 @@ export function HeroSettingsForm({ initialSettings }: HeroSettingsFormProps) {
 
   function handleSubmit(formData: FormData) {
     setSavedSuccess(false)
+    setErrorMsg(null)
     startTransition(async () => {
       try {
-        await updateHeroAction(formData)
-        setSavedSuccess(true)
-        setTimeout(() => setSavedSuccess(false), 4000)
-      } catch (err) {
+        const res = await updateHeroAction(formData)
+        if (res.success) {
+          setSavedSuccess(true)
+          if (res.imageUrl) {
+            setSelectedImage(res.imageUrl)
+            setPreviewFile(null)
+          }
+          setTimeout(() => setSavedSuccess(false), 5000)
+        } else {
+          setErrorMsg(res.error || 'Failed to save hero section')
+        }
+      } catch (err: any) {
         console.error('Save error:', err)
+        setErrorMsg(err?.message || 'An unexpected error occurred while saving')
       }
     })
   }
@@ -57,10 +68,16 @@ export function HeroSettingsForm({ initialSettings }: HeroSettingsFormProps) {
 
   return (
     <form action={handleSubmit} className="space-y-6">
+      {errorMsg && (
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm font-semibold animate-in fade-in">
+          {errorMsg}
+        </div>
+      )}
+
       {savedSuccess && (
         <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-2 text-sm font-semibold animate-in fade-in">
           <CheckCircle size={18} className="text-emerald-600 shrink-0" />
-          <span>Hero Section updated successfully! Live homepage has been refreshed.</span>
+          <span>Hero Section updated &amp; saved to database successfully! Live homepage has been refreshed.</span>
         </div>
       )}
 

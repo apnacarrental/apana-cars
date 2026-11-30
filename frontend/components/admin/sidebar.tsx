@@ -1,9 +1,10 @@
 ﻿import Link from 'next/link'
-import { Car, MapPin, Navigation, MessageCircle, FileText, LayoutDashboard, Settings, LogOut, Tags, HelpCircle, Star, Image as ImageIcon, Inbox, Grid } from 'lucide-react'
+import { Car, MapPin, Navigation, MessageCircle, FileText, LayoutDashboard, Settings, LogOut, Tags, HelpCircle, Star, Image as ImageIcon, Inbox, Grid, Sparkles } from 'lucide-react'
 
 export function AdminSidebar() {
   const links = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/admin/hero', label: 'Hero Section', icon: Sparkles },
     { href: '/admin/leads', label: 'Leads', icon: Inbox },
     { href: '/admin/cars', label: 'Cars', icon: Car },
     { href: '/admin/brands', label: 'Brands', icon: Tags },

@@ -24,6 +24,7 @@ import { buildMetadata, getBaseUrl } from '@/lib/seo'
 import type { Metadata } from 'next'
 
 import { getServices, getCars, getReviewBadgeSettings } from '@/lib/data/db'
+import { getHeroSettings } from '@/lib/data/hero'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -59,17 +60,18 @@ export const metadata: Metadata = {
 
 
 export default async function Page() {
-  const [services, cars, reviewSettings] = await Promise.all([
+  const [services, cars, reviewSettings, heroSettings] = await Promise.all([
     getServices(),
     getCars(),
-    getReviewBadgeSettings()
+    getReviewBadgeSettings(),
+    getHeroSettings()
   ])
 
   return (
     <>
       <Header />
       <main id="home">
-        <HeroSection {...reviewSettings} />
+        <HeroSection {...heroSettings} />
         <QuickServicesBar services={services} />
         <FleetShowcaseStrip cars={cars} />
         <BookingSection />

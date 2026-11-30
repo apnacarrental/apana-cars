@@ -3,34 +3,48 @@
 import React from 'react'
 import Image from 'next/image'
 import { motion } from 'motion/react'
-import { Star, Users, ShieldCheck, ArrowRight } from 'lucide-react'
+import { Star, Users, ShieldCheck } from 'lucide-react'
 
 export interface HeroSectionProps {
+  eyebrow?: string
+  titleLine1?: string
+  titleHighlight?: string
+  titleLine2?: string
+  subtitle?: string
   reviewCountText?: string
   reviewSubtext?: string
   ratingValue?: string
   gmbUrl?: string
+  imageUrl?: string
 }
 
 export function HeroSection({
-  reviewCountText = '1500+',
+  eyebrow = "HYDERABAD'S MOST TRUSTED",
+  titleLine1 = 'Chauffeur-Driven',
+  titleHighlight = 'Taxi Service',
+  titleLine2 = 'in Hyderabad',
+  subtitle = 'Apna Car Rental: Best Cab service in Hyderabad | Outstation Cabs in Hyderabad | Hyderabad to Srisailam Taxi Services.',
+  reviewCountText = '1609',
   reviewSubtext = 'Genuine Reviews',
   ratingValue = '4.9/5',
-  gmbUrl = 'https://share.google/z8cDjKFU53sT1UXHv'
+  gmbUrl = 'https://share.google/z8cDjKFU53sT1UXHv',
+  imageUrl = '/images/hero_charminar_perfect.png'
 }: HeroSectionProps = {}) {
   return (
     <section className="relative min-h-[560px] lg:min-h-[620px] bg-gradient-to-r from-white via-[#FCFAF6] to-[#F5F1E8] overflow-hidden pt-8 pb-20 md:pb-28">
-      {/* Background Graphic - Charminar & Vehicle Fleet on the right side */}
+      {/* Background Graphic - Charminar & Vehicle Fleet on the right side with soft blended left edge */}
       <div className="absolute right-0 top-0 bottom-0 w-full md:w-[60%] lg:w-[56%] pointer-events-none select-none z-0 hidden md:block">
-        <div className="relative w-full h-full">
+        <div className="relative w-full h-full [mask-image:linear-gradient(to_right,transparent_0%,black_28%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_28%)]">
           <Image
-            src="/images/hero_charminar_perfect.png"
+            src={imageUrl}
             alt="Apna Car Rental Fleet at Charminar Hyderabad"
             fill
             priority
             className="object-contain object-right-bottom"
             sizes="(max-width: 1024px) 60vw, 56vw"
           />
+          {/* Subtle multi-stop gradient overlay on left to blend seamlessly with hero background */}
+          <div className="absolute inset-y-0 left-0 w-36 lg:w-52 bg-gradient-to-r from-white via-[#FCFAF6]/90 to-transparent pointer-events-none" />
         </div>
       </div>
 
@@ -39,25 +53,25 @@ export function HeroSection({
         <div className="max-w-xl lg:max-w-2xl">
           {/* Eyebrow */}
           <div className="text-xs uppercase tracking-[0.2em] font-bold text-slate-500 mb-3">
-            HYDERABAD&apos;S MOST TRUSTED
+            {eyebrow}
           </div>
 
           {/* Kinetic Headline */}
           <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-black text-[#0F172A] leading-[1.08] tracking-tight mb-4">
-            Chauffeur-Driven<br />
-            <span className="text-[#ECA00A]">Taxi Service</span><br />
-            in Hyderabad
+            {titleLine1}<br />
+            <span className="text-[#ECA00A]">{titleHighlight}</span><br />
+            {titleLine2}
           </h1>
 
           {/* Subtitle */}
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-lg mb-5 md:mb-8">
-            Apna Car Rental: Best Cab service in Hyderabad | Outstation Cabs in Hyderabad | Hyderabad to Srisailam Taxi Services.
+            {subtitle}
           </p>
 
           {/* Mobile View Hero Image - Charminar & Fleet */}
           <div className="block md:hidden my-4 relative w-full aspect-[649/285] rounded-xl overflow-hidden shadow-xs border border-slate-200/80 bg-white/60">
             <Image
-              src="/images/hero_charminar_perfect.png"
+              src={imageUrl}
               alt="Apna Car Rental Fleet at Charminar Hyderabad"
               fill
               priority

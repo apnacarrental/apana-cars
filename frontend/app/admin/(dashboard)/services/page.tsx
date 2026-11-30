@@ -6,7 +6,6 @@ import { SeoStatusBadge } from '@/components/admin/seo-status-badge'
 import { DeactivateServiceButton } from '@/components/admin/deactivate-service-button'
 import { DeleteServiceButton } from '@/components/admin/delete-service-button'
 import { ToggleQuickBarButton } from '@/components/admin/toggle-quick-bar-button'
-import { SyncServicesButton } from '@/components/admin/sync-services-button'
 import { Briefcase, Plus, ExternalLink } from 'lucide-react'
 import { DEFAULT_SERVICES } from './constants'
 
@@ -88,7 +87,6 @@ export default async function AdminServicesPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <SyncServicesButton />
           <Link 
             href="/admin/services/new" 
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-lg hover:bg-blue-700 text-sm font-semibold select-none shadow-sm transition-colors"

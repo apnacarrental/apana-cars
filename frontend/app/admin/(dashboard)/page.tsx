@@ -2,7 +2,6 @@ import { getAuthSession } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { SyncWebsiteDataButton } from '@/components/admin/sync-website-data-button'
 import { Car, Navigation, HelpCircle, Star, Briefcase, Inbox, ArrowRight, MapPin, Award, FolderTree, BookOpen, Plus } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
@@ -59,9 +58,6 @@ export default async function AdminDashboardPage() {
           <p className="text-sm text-gray-500 mt-1">
             Manage your fleet, per-km fuel pricing, landing page packages, SEO, and booking leads.
           </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <SyncWebsiteDataButton />
         </div>
       </div>
 

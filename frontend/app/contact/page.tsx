@@ -1,8 +1,9 @@
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
-import { ArrowRight, Mail, Phone, MapPin, MessageCircle } from 'lucide-react'
+import { ArrowRight, Mail, Phone, MapPin, MessageCircle, Navigation } from 'lucide-react'
 import prisma from '@/lib/prisma'
 import { InquiryForm } from '@/components/ui/inquiry-form'
+import { GoogleMapEmbed, APNA_MAP_DIRECTIONS_URL } from '@/components/ui/google-map-embed'
 import { buildMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 
@@ -23,7 +24,7 @@ export default function ContactPage() {
       <Header />
       <main>
         <section className="section bg-[var(--paper-subtle)]" style={{ paddingTop: '150px', paddingBottom: '90px' }}>
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <p className="eyebrow">Get in touch</p>
             <h1 className="text-3xl sm:text-5xl font-bold text-neutral-900 tracking-tight mb-4">
               We&apos;re here to <em>help.</em>
@@ -32,7 +33,7 @@ export default function ContactPage() {
               Have questions about our fleet, custom itineraries, outstation tariffs, or airport transfers? Reach our Hyderabad dispatch desk anytime.
             </p>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               {/* Phone Card */}
               <div className="p-6 bg-white rounded-2xl border border-[var(--line)] shadow-xs flex flex-col justify-between">
                 <div>
@@ -83,21 +84,27 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-lg font-bold text-neutral-900 mb-1">Visit Office</h3>
                   <address className="not-italic text-xs text-[var(--soft)] leading-relaxed">
-                    Flat no.403, saraswathi kunj, opp. Krishna Kunj Gardens, Vimana Puri, Quthbullapur, Hyderabad, Telangana 500055
+                    Flat no.403, 4th Floor, saraswathi kunj, opp. Krishna Kunj Gardens, Vimana Puri, Quthbullapur, Hyderabad, Telangana 500055
                   </address>
                 </div>
                 <div className="mt-3 flex items-center justify-between">
                   <span className="text-[10px] uppercase font-bold text-neutral-400 tracking-wider">Headquarters</span>
                   <a 
-                    href="https://share.google/z8cDjKFU53sT1UXHv" 
+                    href={APNA_MAP_DIRECTIONS_URL} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-[11px] font-bold text-[var(--brand-orange)] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--brand-orange)] hover:underline"
                   >
-                    View on Google &rarr;
+                    <Navigation size={12} />
+                    <span>Get Directions &rarr;</span>
                   </a>
                 </div>
               </div>
+            </div>
+
+            {/* Embedded Google Map Section */}
+            <div className="mb-16">
+              <GoogleMapEmbed height="420px" />
             </div>
             
             <div className="max-w-2xl mx-auto">

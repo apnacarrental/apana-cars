@@ -33,9 +33,16 @@ export function Footer() {
             <a href="tel:+919988123444" style={{ fontWeight: 600 }}>099881 23444</a>
             <a href="https://wa.me/919988123444" target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', fontWeight: 600 }}>Chat on WhatsApp</a>
             <a href="mailto:hello@apnacarrental.com">hello@apnacarrental.com</a>
-            <span style={{ fontSize: '0.85rem', lineHeight: '1.4', marginTop: '0.5rem', display: 'block', color: '#888' }}>
-              Flat no.403, saraswathi kunj, opp. Krishna Kunj Gardens, Vimana Puri, Quthbullapur, Hyderabad, Telangana 500055
-            </span>
+            <a 
+              href="https://www.google.com/maps/dir//Apna+Car+Rental,+Flat+no.403,+4th+Floor,+saraswathi+kunj,+opp.+Krishna+Kunj+Gardens,+Vimana+Puri,+Quthbullapur,+Hyderabad,+Telangana+500055/@17.8247606,78.5441017,9.79z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bcb9175a3d05953:0xdac588728fba249e!2m2!1d78.4599242!2d17.5071216?entry=ttu" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              style={{ fontSize: '0.85rem', lineHeight: '1.4', marginTop: '0.5rem', display: 'block', color: '#888', textDecoration: 'none' }}
+              className="hover:!text-white transition-colors"
+              title="Get directions to Apna Car Rental on Google Maps"
+            >
+              📍 Flat no.403, 4th Floor, Saraswathi Kunj, Opp. Krishna Kunj Gardens, Vimana Puri, Quthbullapur, Hyderabad, Telangana 500055
+            </a>
           </div>
         </div>
         <div className="footer-bottom">

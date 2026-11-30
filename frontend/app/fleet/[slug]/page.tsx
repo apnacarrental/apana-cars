@@ -53,7 +53,6 @@ export default async function CarDetailPage({ params }: { params: Promise<{ slug
   const metaParts = [
     car.seats ? `${car.seats} seats` : null,
     car.luggage ? `${car.luggage} bags` : null,
-    car.transmission,
     car.fuelType
   ].filter(Boolean)
   const meta = metaParts.join(' • ')

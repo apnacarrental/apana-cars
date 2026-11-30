@@ -19,8 +19,7 @@ export function ClientFleetGrid({ cars }: ClientFleetGridProps) {
         const imgUrl = getSafeImageUrl(car.images?.[0]?.media?.secureUrl, car.name || car.slug)
         const metaParts = [
           car.seats ? `${car.seats} seats` : null,
-          car.luggage ? `${car.luggage} bags` : null,
-          car.transmission || null
+          car.luggage ? `${car.luggage} bags` : null
         ].filter(Boolean)
         const meta = metaParts.join(' • ')
         const priceDisplay = getCarStartingPricePerKm(car)

@@ -46,7 +46,6 @@ export default async function FleetPage() {
                 const metaParts = [
                   car.seats ? `${car.seats} seats` : null,
                   car.luggage ? `${car.luggage} bags` : null,
-                  car.transmission || null,
                 ].filter(Boolean)
                 const meta = metaParts.join(' • ')
                 const priceDisplay = getCarStartingPricePerKm(car)

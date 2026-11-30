@@ -47,7 +47,13 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} Apna Cars. All rights reserved.</span>
-          <span>Privacy &middot; Terms &middot; Cancellation</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Link href="/privacy-policy" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Privacy</Link>
+            <span>&middot;</span>
+            <Link href="/terms-and-conditions" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Terms</Link>
+            <span>&middot;</span>
+            <Link href="/cancellation-policy" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:underline">Cancellation Policy</Link>
+          </div>
         </div>
       </footer>
       <div className="floating">

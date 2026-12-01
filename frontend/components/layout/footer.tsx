@@ -13,6 +13,7 @@ export function Footer() {
           </div>
           <div>
             <h3>Explore</h3>
+            <Link href="/cabs-in-hyderabad">Cabs in Hyderabad</Link>
             <Link href="/about">About us</Link>
             <Link href="/services">Services</Link>
             <Link href="/fleet">Our fleet</Link>
